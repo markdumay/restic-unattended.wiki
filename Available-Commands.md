@@ -188,7 +188,7 @@ Flags:
 The following flags apply to all commands.
 ```console
 Global Flags:
-      --config string     config file (default is $HOME/.restic-unattended.yaml)
+      --config string     config file (default is ~/.restic-unattended.yaml)
   -f, --logformat string  Log format to use: default, pretty, json (default "default")
   -l, --loglevel string   Level of logging to use: panic, fatal, error, warn, info, debug, trace (default "info")
 ```
