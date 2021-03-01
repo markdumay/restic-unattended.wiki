@@ -1,6 +1,11 @@
 It is recommended to test the services locally before deploying them in a production environment. Running the services with `docker-compose` greatly simplifies validating everything is working as expected. Below four steps will allow you to run the services on your local machine and validate they are working correctly.
 
-### Step 1 - Clone the Repository and Setup the Build Tool
+* [Step 1 - Clone the Repository and Setup the Build Tool](#Step-1-Clone-the-Repository-and-Setup-the-Build-Tool)
+* [Step 2 - Update the Environment Variables](#Step-2-Update-the-Environment-Variables)
+* [Step 3 - Specify Storage Provider Credentials](#Step-3-Specify-Storage-Provider-Credentials)
+* [Step 4 - Run Docker Container](#Step-4-Run-Docker-Container)
+
+# Step 1 - Clone the Repository and Setup the Build Tool
 The first step is to clone the repository to a local folder. Assuming you are in the working folder of your choice, clone the repository files with `git clone`. Git automatically creates a new folder `restic-unattended` and copies the files to this directory. Change your working folder to be prepared for the next steps. The code examples use Backblaze B2 as the storage provider. Be sure to replace the credentials with the correct ones.
 
 ```console
@@ -14,7 +19,7 @@ local:~/restic-unattended$ alias dbm="dbm/dbm.sh"
 ```
 Add the same line to your shell settings (e.g. `~/.zshrc` on macOS or `~/.bashrc` on Ubuntu with bash login) to make the alias persistent.
 
-### Step 2 - Update the Environment Variables
+# Step 2 - Update the Environment Variables
 The `docker-compose.yml` file uses environment variables to simplify the configuration. You can use the sample file in the repository as a starting point.
 
 ```console
@@ -23,7 +28,7 @@ local:~/restic-unattended$ mv sample.env .env
 
 *Restic-unattended* recognizes the various [environment variables](https://restic.readthedocs.io/en/latest/040_backup.html) supported by restic. On top of that, several variables with the suffix `_FILE` are introduced to support Docker secrets. Lastly, three additional variables are supported to simplify configuration and logging. The project [Wiki](https://github.com/markdumay/restic-unattended/wiki/Supported-Environment-Variables) gives an overview of all supported environment variables.
 
-### Step 3 - Specify Storage Provider Credentials
+# Step 3 - Specify Storage Provider Credentials
 Pending on your selected storage provider, you will need to specify the tokens and/or account credentials for restic to able to connect with the provider. You can either specify the credentials as environment variables or as Docker secrets. Docker secrets are a bit more secure and are more suitable for a production environment.
 
 #### Option 3a - Using Environment Variables
@@ -94,7 +99,7 @@ local:~/restic-unattended$ printf XXXXXXXXXXXXXXXXXXXXXXXXX > secrets/B2_ACCOUNT
 local:~/restic-unattended$ printf XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX > secrets/B2_ACCOUNT_KEY
 ```
 
-### Step 4 - Run Docker Container
+# Step 4 - Run Docker Container
 The repository contains a helper script to run the Docker container. Use the below command to download an image for debugging (which has built-in shell support) and access the command line from within the container.
 ```console
 local:~/restic-unattended$ dbm dev up -t
