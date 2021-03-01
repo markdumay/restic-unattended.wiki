@@ -1,4 +1,11 @@
-#### Test the Environment Variables
+* [Test the Environment Variables](#Test-the-Environment-Variables)
+* [Making the First Backup](#Making-the-First-Backup)
+* [Restoring the First Backup](#Restoring-the-First-Backup)
+* [Scheduling an Unattended Backup](#Scheduling-an-Unattended-Backup)
+* [Stopping the Test](#Stopping-the-Test)
+
+
+## Test the Environment Variables
 From within the container, run the following command to validate the environment variables are properly initialized.
 ```console
 container:~$ restic-unattended list
@@ -15,7 +22,7 @@ RESTIC_REPOSITORY   	Yes	Location of the repository
 
 To review *all* supported environment variables instead, run `restic-unattended list -a`.
 
-#### Making the First Backup
+## Making the First Backup
 Now let's create some test data to test the backup functionality. Create a file `test.txt` in the folder `~/backup` and enter some sample text.
 
 > The Docker volume `/data/backup` is mounted as read-only by default. Typically it is shared with another container that has full ownership of the volume. The UID and GID of the user running the container need to be the same.
@@ -44,7 +51,7 @@ snapshot xxxxxxxx saved
 Finished backup operation of path '/home/restic/backup'
 ```
 
-#### Restoring the First Backup
+## Restoring the First Backup
 Now perform a restore operation to test if the backup did work. Use the following command to restore the data to the `/data/restore` folder, which has been created by Docker during initialization. Please note that restore uses the latest available snapshot by default, but can be instructed to use a specific snapshot instead. See `restic-unattended restore -h` and `restic-unattended snapshots -h` for more details.
 ```console
 container:~$ restic-unattended restore /data/restore
@@ -61,7 +68,7 @@ Finished restore operation for snapshot 'latest'
 Navigate to the `/data/restore` folder to verify the data has been restored correctly.
 
 
-#### Scheduling an Unattended Backup
+## Scheduling an Unattended Backup
 Test the scheduled backup functionality once the one-off backup is working correctly. *Restic-unattended* has a built-in scheduler capable of interpreting cron specifications. It supports several keywords and optional seconds too (emulating the alternative cron format provided by Quartz). See the [cron documentation][cron_usage] for more details. For testing purposes, we will instruct *restic-unattended* to perform a backup every minute at zero seconds, and a forget operation every minute at 30 seconds. The folder to backup is specified by the `-p` flag. It can also be configured as an environment variable instead. The forget operation instructs restic to remove old snapshots according to a policy. In this case, we instruct restic to keep the last 5 snapshots. See `restic-unattended forget -h` for more options.
 
 The scheduler fires `backup` and `forget` jobs at the specified intervals. In this test, the data to be backed up is very small and the jobs are both expected to finish in less than 30 seconds. The scheduler processes one job at a time only, following a First In, First Out (FIFO) policy. If a current job is still running, the next job is delayed until the current job has finished. A maximum of 5 jobs is kept at any time. Additional jobs will be dropped when the maximum capacity has been reached. In practice, it is recommended to time the typical duration of your jobs and to set a realistic schedule for both types of jobs.
@@ -133,7 +140,7 @@ WARN   | Worker processing canceled
 FATAL  | Error running schedule command error="Cron processing interrupted"
 ```
 
-#### Stopping the Test
+## Stopping the Test
 Stop execution of the container by entering `exit` on the container's command line. Dbm then automatically removes the created container and network.
 ```console
 Stopping docker_restic_1 ... done
