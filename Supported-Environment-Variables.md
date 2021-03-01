@@ -14,7 +14,7 @@
 * [rclone Settings](#rclone-Settings)
 
 # Default restic variables
-|:Variable                              | Secret | Description |
+| Variable                              | Secret | Description |
 |---------------------------------------|--------|-------------|
 | RESTIC_REPOSITORY                     | *      | Location of repository (replaces -r) |
 | RESTIC_REPOSITORY_FILE                | Yes    | Name of file containing the repository location |
