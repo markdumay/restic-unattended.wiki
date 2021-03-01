@@ -1,4 +1,4 @@
-Setup a development container following these [instructions](https://github.com/markdumay/restic-unattended/wiki/Local-Testing). Follow the next steps to conduct an integration test from within the container.
+Setup a development container following these [instructions](https://github.com/markdumay/restic-unattended/wiki/Local-Testing). Follow the next five steps to conduct an integration test from within the container.
 
 1. [Test the Environment Variables](#Test-the-Environment-Variables)
 2. [Making the First Backup](#Making-the-First-Backup)
