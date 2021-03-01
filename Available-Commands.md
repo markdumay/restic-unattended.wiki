@@ -8,6 +8,7 @@ Restic-unattended supports the following commands. Several [Global Flags](#Globa
 * [Restore](#Restore)
 * [Schedule](#Schedule)
 * [Snapshots](#Snapshots)
+* [Version](#Version)
 
 # Backup
 Creates a backup of the specified path and its subdirectories and stores it in a repository. The repository can be stored locally, or on a remote server. Backup connects to a previously initialized repository only, unless the flag `--init` is added.
@@ -172,7 +173,7 @@ Flags:
   -h, --help   help for snapshots
 ```
 
-### Version
+# Version
 The "version" command displays information about the version of this software.
 
 ```console
