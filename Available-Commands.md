@@ -10,7 +10,7 @@ Restic-unattended supports the following commands. Several [Global Flags](#Globa
 * [Snapshots](#Snapshots)
 * [Version](#Version)
 
-# Backup
+## Backup
 Creates a backup of the specified path and its subdirectories and stores it in a repository. The repository can be stored locally, or on a remote server. Backup connects to a previously initialized repository only, unless the flag `--init` is added.
 
 ```console
@@ -23,7 +23,7 @@ Flags:
       --init          initialize the repository if it does not exist yet
 ```
 
-# Check
+## Check
 The "check" command tests the repository for errors and reports any errors it finds. By default, the "check" command will always load all data directly from the repository and not use a local cache.
 
 ```console
@@ -39,7 +39,7 @@ Global Flags:
   -l, --loglevel string    Level of logging to use: panic, fatal, error, warn, info, debug, trace (default "info")
 ```
 
-# Forget
+## Forget
 Forget removes old backups according to a rotation schedule. It both flags snapshots for removal as well as deletes (prunes) the actual old snapshot from the repository.
 
 ```console
@@ -65,7 +65,7 @@ Flags:
   -h, --help                   help for forget
 ```
 
-# Help
+## Help
 Help provides help for any command in the application. Simply type `restic-unattended help [path to command]` for full details.
 
 ```console
@@ -76,7 +76,7 @@ Flags:
   -h, --help   help for help
 ```
 
-# List
+## List
 *Restic-unattended* supports several environment variables on top of the default variables supported by restic. The additional variables typically end with a "_FILE" suffix. When initialized, *restic-unattended* reads the value from the specified variable file and maps it to the associated variable. This allows the initialization of Docker secrets as regular environment variables, restricted to the current process environment. Typically Docker secrets are mounted to the `/run/secrets` path, but this is not a prerequisite.
 
 ```console
@@ -88,7 +88,7 @@ Flags:
   -h, --help   help for list
 ```
 
-# Restore
+## Restore
 Restores a backup stored in a restic repository to a local path.
 
 ```console
@@ -100,7 +100,7 @@ Flags:
       --snapshot string   ID of the snapshot to restore (default "latest")
 ```
 
-# Schedule
+## Schedule
 Schedule sets up a backup job that is repeated following a cron schedule. It optionally removes old snapshots using a policy too. The cron notation supports optional seconds. The following expressions are supported:
 
 | Field name   | Mandatory? | Allowed values      | Allowed special characters |
@@ -162,7 +162,7 @@ Flags:
       --sustained              sustain processing of scheduled jobs despite errors
 ```
 
-# Snapshots
+## Snapshots
 The "snapshots" command lists all snapshots stored in the repository.
 
 ```console
@@ -173,7 +173,7 @@ Flags:
   -h, --help   help for snapshots
 ```
 
-# Version
+## Version
 The "version" command displays information about the version of this software.
 
 ```console
@@ -184,7 +184,7 @@ Flags:
   -h, --help   help for version
 ```
 
-# Global Flags
+## Global Flags
 The following flags apply to all commands.
 ```console
 Global Flags:
