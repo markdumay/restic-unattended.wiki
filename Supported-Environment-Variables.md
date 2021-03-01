@@ -5,7 +5,7 @@
 * [Amazon S3 compatible](#Amazon-S3-compatible)
 * [OpenStack Swift (keystone v1)](#OpenStack-Swift-keystone-v1)
 * [OpenStack Swift (keystone v2/v3)](#OpenStack-Swift-keystone-v2-v3)
-* [OpenStack Swift (keystone v3)](#OpenStack-Swift-keystone v3)
+* [OpenStack Swift (keystone v3)](#OpenStack-Swift-keystone-v3)
 * [OpenStack Swift (credentials)](#OpenStack-Swift-credentials)
 * [OpenStack Swift (token)](#OpenStack-Swift-token)
 * [Backblaze B2](#Backblaze-B2)
