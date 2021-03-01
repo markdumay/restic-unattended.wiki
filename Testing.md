@@ -1,4 +1,3 @@
-## Testing
 It is recommended to test the services locally before deploying them in a production environment. Running the services with `docker-compose` greatly simplifies validating everything is working as expected. Below four steps will allow you to run the services on your local machine and validate they are working correctly.
 
 ### Step 1 - Clone the Repository and Setup the Build Tool
