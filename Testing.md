@@ -1,9 +1,9 @@
 It is recommended to test the services locally before deploying them in a production environment. Running the services with `docker-compose` greatly simplifies validating everything is working as expected. Below four steps will allow you to run the services on your local machine and validate they are working correctly.
 
-* [Step 1 - Clone the Repository and Setup the Build Tool](#Step-1-Clone-the-Repository-and-Setup-the-Build-Tool)
-* [Step 2 - Update the Environment Variables](#Step-2-Update-the-Environment-Variables)
-* [Step 3 - Specify Storage Provider Credentials](#Step-3-Specify-Storage-Provider-Credentials)
-* [Step 4 - Run Docker Container](#Step-4-Run-Docker-Container)
+* [Step 1 - Clone the Repository and Setup the Build Tool](#Step-1---Clone-the-Repository-and-Setup-the-Build-Tool)
+* [Step 2 - Update the Environment Variables](#Step-2---Update-the-Environment-Variables)
+* [Step 3 - Specify Storage Provider Credentials](#Step-3---Specify-Storage-Provider-Credentials)
+* [Step 4 - Run Docker Container](#Step-4---Run-Docker-Container)
 
 # Step 1 - Clone the Repository and Setup the Build Tool
 The first step is to clone the repository to a local folder. Assuming you are in the working folder of your choice, clone the repository files with `git clone`. Git automatically creates a new folder `restic-unattended` and copies the files to this directory. Change your working folder to be prepared for the next steps. The code examples use Backblaze B2 as the storage provider. Be sure to replace the credentials with the correct ones.
