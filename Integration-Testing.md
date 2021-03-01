@@ -1,8 +1,10 @@
-* [Test the Environment Variables](#Test-the-Environment-Variables)
-* [Making the First Backup](#Making-the-First-Backup)
-* [Restoring the First Backup](#Restoring-the-First-Backup)
-* [Scheduling an Unattended Backup](#Scheduling-an-Unattended-Backup)
-* [Stopping the Test](#Stopping-the-Test)
+Setup a development container following these [instructions](https://github.com/markdumay/restic-unattended/wiki/Local-Testing). Follow the next steps to conduct an integration steps from within the container.
+
+1 [Test the Environment Variables](#Test-the-Environment-Variables)
+2 [Making the First Backup](#Making-the-First-Backup)
+3 [Restoring the First Backup](#Restoring-the-First-Backup)
+4 [Scheduling an Unattended Backup](#Scheduling-an-Unattended-Backup)
+5 [Stopping the Test](#Stopping-the-Test)
 
 
 ## Test the Environment Variables
