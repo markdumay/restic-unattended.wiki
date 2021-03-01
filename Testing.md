@@ -12,7 +12,7 @@ The repository uses [dbm](https://github.com/markdumay/dbm.git) to simplify the 
 ```console
 local:~/restic-unattended$ alias dbm="dbm/dbm.sh"  
 ```
-Add the same line to your shell settings (e.g. ~/.zshrc on macOS or ~/.bashrc on Ubuntu with bash login) to make the alias persistent.
+Add the same line to your shell settings (e.g. `~/.zshrc` on macOS or `~/.bashrc` on Ubuntu with bash login) to make the alias persistent.
 
 ### Step 2 - Update the Environment Variables
 The `docker-compose.yml` file uses environment variables to simplify the configuration. You can use the sample file in the repository as a starting point.
@@ -21,10 +21,10 @@ The `docker-compose.yml` file uses environment variables to simplify the configu
 local:~/restic-unattended$ mv sample.env .env
 ```
 
-*Restic-unattended* recognizes the various [environment variables][restic_env] supported by restic. On top of that, several variables with the suffix `_FILE` are introduced to support Docker secrets. Lastly, three additional variables are supported to simplify configuration and logging. The project [Wiki][wiki_env] gives an overview of all supported environment variables.
+*Restic-unattended* recognizes the various [environment variables](https://restic.readthedocs.io/en/latest/040_backup.html) supported by restic. On top of that, several variables with the suffix `_FILE` are introduced to support Docker secrets. Lastly, three additional variables are supported to simplify configuration and logging. The project [Wiki](https://github.com/markdumay/restic-unattended/wiki/Supported-Environment-Variables) gives an overview of all supported environment variables.
 
 ### Step 3 - Specify Storage Provider Credentials
-Pending on your selected storage provider, you will need to specify the tokens and/or account credentials for restic to able to connect with the provider. You can either specify the credentials as environment variables or as Docker secrets. Docker secrets are a bit more secure and are more suitable for a production environment. Please check the documentation of your storage provider in the <a href="#prerequisites">Prerequisites</a> section. 
+Pending on your selected storage provider, you will need to specify the tokens and/or account credentials for restic to able to connect with the provider. You can either specify the credentials as environment variables or as Docker secrets. Docker secrets are a bit more secure and are more suitable for a production environment.
 
 #### Option 3a - Using Environment Variables
 Backblaze B2 requires an account ID and account key to connect with the repository. Verify that the repository link in the `.env` file starts with the prefix `b2:`, followed by the correct repository name and `:/`. Finally, restic uses `RESTIC_PASSWORD` to encrypt your data. This means that the data cannot be viewed using the Backblaze web interface, but has to be restored using restic instead. Add the following lines to `docker/docker-compose.yml`:
