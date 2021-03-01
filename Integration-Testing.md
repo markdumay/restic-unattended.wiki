@@ -7,7 +7,7 @@ Setup a development container following these [instructions](https://github.com/
 5. [Stopping the Test](#Stopping-the-Test)
 
 ## Test the Environment Variables
-From within the container, run the following command to validate the environment variables are properly initialized.
+From within the container, run the following command to validate the environment variables have been properly initialized.
 ```console
 container:~$ restic-unattended list
 ```
