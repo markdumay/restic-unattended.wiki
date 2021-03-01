@@ -1,16 +1,16 @@
 The steps for deploying in production are slightly different than for local testing. The next four steps highlight the changes.
 
-### Step 1 - Clone the Repository
+* Step 1 - Clone the Repository (unchanged)
+* Step 2 - Update the Environment Variables (Unchanged)
+* [Step 3 - Specify Storage Provider Credentials](#Step-3---Specify-Storage-Provider-Credentials)
+* [Step 4 - Run Docker Service](#Step-4---Run-Docker-Service)
+
+
+## Step 3 - Specify Storage Provider Credentials
+### Option 3a - Using Environment Variables
 *Unchanged*
 
-### Step 2 - Update the Environment Variables
-*Unchanged*
-
-### Step 3 - Specify Storage Provider Credentials
-#### Option 3a - Using Environment Variables
-*Unchanged*
-
-#### Option 3b - Using Docker Secrets
+### Option 3b - Using Docker Secrets
 Instead of file-based secrets, you will now create more secure secrets. Docker secrets can be easily created using pipes. Do not forget to include the final `-`, as this instructs Docker to use piped input. Update the tokens as needed.
 
 ```console
@@ -27,13 +27,13 @@ local:~/restic-unattended$ ./docker-secret/create_secret.sh B2_ACCOUNT_ID
 local:~/restic-unattended$ ./docker-secret/create_secret.sh B2_ACCOUNT_KEY
 ```
 
-### Step 4 - Run Docker Service
+## Step 4 - Run Docker Service
 Pending your choice to use environment variables or Docker secrets, you can deploy your service using Docker Compose or Stack Deploy.
 
-#### Option 4a - Using Environment Variables
+### Option 4a - Using Environment Variables
 *Unchanged, however, use `dbm prod up -d` to run the production container in the background. Be aware that the production version of restic-unattended has no built-in shell support.*
 
-#### Option 4b - Using Docker Secrets
+### Option 4b - Using Docker Secrets
 Docker Swarm is needed to support external Docker secrets. As such, the services will be deployed as part of a Docker Stack in production. Deploy the stack using `docker-compose` as input. This ensures the environment variables are parsed correctly. The helper script `dbm` generates the configuration using the applicable `.yml` files and deploys the services to the stack `restic-unattended`. The provided `docker-compose.yml` does not invoke the schedule command yet, nor does it support a shell terminal. For testing purposes, deploy a development container `dev` first.
 
 ```console
