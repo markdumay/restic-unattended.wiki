@@ -1,17 +1,17 @@
 *Restic-unattended* recognizes the various [environment variables](https://restic.readthedocs.io/en/latest/040_backup.html) supported by restic. On top of that, several variables with the suffix `_FILE` are introduced to support Docker secrets. Lastly, three additional variables are supported to simplify configuration and logging. The below table gives an overview of the available environment variables.
 
 * [Default restic variables](#Default-restic-variables)
-# [Additional variables](#Additional-variables)
-# [Amazon S3 compatible](#Amazon-S3-compatible)
-# [OpenStack Swift (keystone v1)](#OpenStack-Swift-keystone-v1)
-# [OpenStack Swift (keystone v2/v3)](#OpenStack-Swift-keystone-v2-v3)
-# [OpenStack Swift (keystone v3)](#OpenStack-Swift-keystone v3)
-# [OpenStack Swift (credentials)](#OpenStack-Swift-credentials)
-# [OpenStack Swift (token)](#OpenStack-Swift-token)
-# [Backblaze B2](#Backblaze-B2)
-# [Microsoft Azure Blob Storage](#Microsoft-Azure-Blob-Storage)
-# [Google Cloud Storage](#Google-Cloud-Storage)
-# [rclone Settings](#rclone-Settings)
+* [Additional variables](#Additional-variables)
+* [Amazon S3 compatible](#Amazon-S3-compatible)
+* [OpenStack Swift (keystone v1)](#OpenStack-Swift-keystone-v1)
+* [OpenStack Swift (keystone v2/v3)](#OpenStack-Swift-keystone-v2-v3)
+* [OpenStack Swift (keystone v3)](#OpenStack-Swift-keystone v3)
+* [OpenStack Swift (credentials)](#OpenStack-Swift-credentials)
+* [OpenStack Swift (token)](#OpenStack-Swift-token)
+* [Backblaze B2](#Backblaze-B2)
+* [Microsoft Azure Blob Storage](#Microsoft-Azure-Blob-Storage)
+* [Google Cloud Storage](#Google-Cloud-Storage)
+* [rclone Settings](#rclone-Settings)
 
 # Default restic variables
 | Variable                              | Secret | Description |
