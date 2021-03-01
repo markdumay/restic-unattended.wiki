@@ -1,6 +1,6 @@
 Several commands and flags are supported, which are described in the following paragraphs. They can also be inspected by using either `restic-unattended -h` or `restic-unattended <command> -h`.
 
-### Backup
+# Backup
 Creates a backup of the specified path and its subdirectories and stores it in a repository. The repository can be stored locally, or on a remote server. Backup connects to a previously initialized repository only, unless the flag `--init` is added.
 
 ```console
