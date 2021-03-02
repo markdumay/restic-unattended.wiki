@@ -20,13 +20,11 @@ local:~/restic-unattended$ alias dbm="dbm/dbm.sh"
 Add the same line to your shell settings (e.g. `~/.zshrc` on macOS or `~/.bashrc` on Ubuntu with bash login) to make the alias persistent.
 
 ## Step 2 - Update the Environment Variables
-The `docker-compose.yml` file uses environment variables to simplify the configuration. You can use the sample file in the repository as a starting point.
+The `docker-compose.yml` file uses environment variables to simplify the configuration. You can use the sample file in the repository as a starting point. The provided sample configuration applies to the production environment. The project [Wiki](https://github.com/markdumay/restic-unattended/wiki/Supported-Environment-Variables) gives an overview of all supported environment variables.
 
 ```console
 local:~/restic-unattended$ mv sample.env .env
 ```
-
-*Restic-unattended* recognizes the various [environment variables](https://restic.readthedocs.io/en/latest/040_backup.html) supported by restic. On top of that, several variables with the suffix `_FILE` are introduced to support Docker secrets. Lastly, three additional variables are supported to simplify configuration and logging. The project [Wiki](https://github.com/markdumay/restic-unattended/wiki/Supported-Environment-Variables) gives an overview of all supported environment variables.
 
 ## Step 3 - Specify Storage Provider Credentials
 Pending on your selected storage provider, you will need to specify the tokens and/or account credentials for restic to able to connect with the provider. You can either specify the credentials as environment variables or as Docker secrets. Docker secrets are a bit more secure and are more suitable for a production environment.
@@ -57,43 +55,65 @@ B2_ACCOUNT_KEY=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ```
 
 ### Option 3b - Using Docker Secrets
-As Docker Compose does not support external Swarm secrets, we will create local secret files for testing purposes. The credentials are stored as plain text, so this is not recommended for production. Add the secrets to `docker/docker-compose.yml` and `docker/docker-compose.dev.yml` to authorize the restic service. The various docker-compose.yml files are chained in the order of `docker-compose.yml`, `docker-compose.prod.yml`, and `docker-compose.dev.yml` to simplify debugging, building, and running of images and containers. Each file overrides the settings of previous files in the chain.
+As Docker Compose does not support external Swarm secrets, we will create local secret files for testing purposes. The credentials are stored as plain text, so this is not recommended for production. Add the secrets to `docker/docker-compose.yml` and `docker/docker-compose.dev.yml` to authorize the restic service. The `docker-compose.dev.yml` extends the base file `docker-compose.yml` to simplify the debugging, building, and running of Docker images.
+
+#### Define the Base Configuration
+Ensure the following configuration settings are defined in `docker-compose.yml`. Please note that the sensitive environment variables now have a `_FILE` suffix and point to the location `/run/secrets/`. Docker mounts secrets to this location within the container by default.
+
 ```yml
-version: "3"
+version: "3.7"
 
 secrets:
+  RESTIC_REPOSITORY:
+    external: true
   RESTIC_PASSWORD:
-    file: ../secrets/RESTIC_PASSWORD
+    external: true
   B2_ACCOUNT_ID:
-    file: ../secrets/B2_ACCOUNT_ID
+    external: true
   B2_ACCOUNT_KEY:
-    file: ../secrets/B2_ACCOUNT_KEY
-
+    external: true
 [...]
 
 services:
   restic:
     [...]
     environment:
-      - RESTIC_REPOSITORY=${RESTIC_REPOSITORY}
+      - RESTIC_REPOSITORY_FILE=/run/secrets/RESTIC_REPOSITORY
       - RESTIC_PASSWORD_FILE=/run/secrets/RESTIC_PASSWORD
       - B2_ACCOUNT_ID_FILE=/run/secrets/B2_ACCOUNT_ID
       - B2_ACCOUNT_KEY_FILE=/run/secrets/B2_ACCOUNT_KEY
     secrets:
+      - RESTIC_REPOSITORY
       - RESTIC_PASSWORD
       - B2_ACCOUNT_ID
       - B2_ACCOUNT_KEY
 ```
 
-Ensure the following variable is available in your `.env` file, replacing `XXX` with the real value:
-```ini
-# Restic settings
-RESTIC_REPOSITORY=b2:XXXXX:/
+#### Define the Development Configuration
+The development configuration overrides the base configuration defined in the previous section. Point to the file-based secrets with the below configuration in `docker-compose.dev.yml`.
+
+```yml
+secrets:
+  RESTIC_REPOSITORY:
+    file: secrets/RESTIC_REPOSITORY
+    external: false
+  RESTIC_PASSWORD:
+    file: secrets/RESTIC_PASSWORD
+    external: false
+  B2_ACCOUNT_ID:
+    file: secrets/B2_ACCOUNT_ID
+    external: false
+  B2_ACCOUNT_KEY:
+    file: secrets/B2_ACCOUNT_KEY
+    external: false
 ```
 
-Please note that the sensitive environment variables now have a `_FILE` suffix and all point to the location `/run/secrets/`. Docker mounts all secrets to this location by default. Now create the following file-based secrets:
+#### Create the File-based Docker Secrets
+The final step is to create the file-based secrets themselves. Replace the `XXX` values with your credentials. 
+
 ```console
 local:~/restic-unattended$ mkdir secrets
+local:~/restic-unattended$ printf XXXXX > secrets/RESTIC_REPOSITORY
 local:~/restic-unattended$ printf XXXXX > secrets/RESTIC_PASSWORD
 local:~/restic-unattended$ printf XXXXXXXXXXXXXXXXXXXXXXXXX > secrets/B2_ACCOUNT_ID
 local:~/restic-unattended$ printf XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX > secrets/B2_ACCOUNT_KEY
@@ -114,11 +134,11 @@ Validating environment
   Host: Darwin/amd64
 
 Identifying targeted images
-  restic_image="markdumay/restic-unprivileged:0.5.0-debug"
+  restic_image="markdumay/restic-unprivileged:0.5.1-debug"
 
 Bringing containers and networks up
 
-Creating network "docker_restic" with the default driver
-Creating docker_restic_1 ... done
+Creating network "restic" with the default driver
+Creating restic_1 ... done
 ```
 
