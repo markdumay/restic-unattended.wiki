@@ -36,7 +36,7 @@
 | RESTIC_TIMESTAMP                      |        | Add timestamp prefix (RFC3339) to logs: true, false |
 
 ## Additional deployment variables
-*Supported by the Docker host only, see the [Docker Compose reference](https://docs.docker.com/compose/compose-file/compose-file-v3/#resources)for more details*
+*Supported by the Docker host only, see the [Docker Compose reference](https://docs.docker.com/compose/compose-file/compose-file-v3/#resources) for more details*
 | Variable                              | Secret | Description |
 |---------------------------------------|--------|-------------|
 | RESTIC_LIMIT_CPU                      |        | CPU constraint for the container, defined as fraction of a single core |
