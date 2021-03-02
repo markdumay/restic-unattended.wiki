@@ -6,7 +6,7 @@ The steps for deploying in production are slightly different than for local test
 * [Step 4 - Run Docker Service](#Step-4---Run-Docker-Service)
 
 ## Step 2 - Update the Environment Variables
-The sample configuration writes log messages and errors with a timestamp to the standard output. It also defines several constraints following recommendations from the [Docker Bench for Security][docker_bench]. Finally, the production image defines a `RESTIC_CMD` to enable unattended backups. Ensure the `docker-compose.prod.yml` file captures the following settings.
+The sample configuration writes log messages and errors with a timestamp to the standard output. It also defines several constraints following recommendations from the [Docker Bench for Security](https://github.com/docker/docker-bench-security). Finally, the production image defines a `RESTIC_CMD` to enable unattended backups. Ensure the `docker-compose.prod.yml` file captures the following settings.
 
 
 ```yml
