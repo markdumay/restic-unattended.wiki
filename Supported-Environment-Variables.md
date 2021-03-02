@@ -34,6 +34,15 @@
 | RESTIC_LOGFORMAT                      |        | Log format to use: default, pretty, json (schedule defaults to pretty) |
 | RESTIC_TIMESTAMP                      |        | Add timestamp prefix (RFC3339) to logs: true, false |
 
+## Additional deployment variables (supported by host only, see the [Docker Compose reference](https://docs.docker.com/compose/compose-file/compose-file-v3/#resources)for more details)
+| Variable                              | Secret | Description |
+|---------------------------------------|--------|-------------|
+| RESTIC_LIMIT_CPU                      |        | CPU constraint for the container, defined as fraction of a single core |
+| RESTIC_LIMIT_MEM                      |        | Memory constraint for the container, with 6MB as minimum |
+| RESTIC_RESERVATION_CPU                |        | CPU reservation for the container, defined as fraction of a single core |
+| RESTIC_RESERVATION_MEM                |        | Memory reservation for the container, with 6MB as minimum |
+
+
 ## Amazon S3 compatible
 | Variable                              | Secret | Description |
 |---------------------------------------|--------|-------------|
