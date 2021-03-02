@@ -2,6 +2,7 @@
 
 * [Default restic variables](#Default-restic-variables)
 * [Additional variables](#Additional-variables)
+* [Additional deployment variables](#Additional-deployment-variables)
 * [Amazon S3 compatible](#Amazon-S3-compatible)
 * [OpenStack Swift (keystone v1)](#OpenStack-Swift-keystone-v1)
 * [OpenStack Swift (keystone v2/v3)](#OpenStack-Swift-keystone-v2v3)
@@ -34,7 +35,8 @@
 | RESTIC_LOGFORMAT                      |        | Log format to use: default, pretty, json (schedule defaults to pretty) |
 | RESTIC_TIMESTAMP                      |        | Add timestamp prefix (RFC3339) to logs: true, false |
 
-## Additional deployment variables (supported by host only, see the [Docker Compose reference](https://docs.docker.com/compose/compose-file/compose-file-v3/#resources)for more details)
+## Additional deployment variables
+*Supported by the Docker host only, see the [Docker Compose reference](https://docs.docker.com/compose/compose-file/compose-file-v3/#resources)for more details*
 | Variable                              | Secret | Description |
 |---------------------------------------|--------|-------------|
 | RESTIC_LIMIT_CPU                      |        | CPU constraint for the container, defined as fraction of a single core |
