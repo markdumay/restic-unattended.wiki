@@ -134,7 +134,7 @@ Validating environment
   Host: Darwin/amd64
 
 Identifying targeted images
-  restic_image="markdumay/restic-unprivileged:0.5.1-debug"
+  restic_image="markdumay/restic-unprivileged:0.6.0-debug"
 
 Bringing containers and networks up
 
