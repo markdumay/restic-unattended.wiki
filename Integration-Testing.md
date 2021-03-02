@@ -144,8 +144,8 @@ FATAL  | Error running schedule command error="Cron processing interrupted"
 ## Stopping the Test
 Stop execution of the container by entering `exit` on the container's command line. Dbm then automatically removes the created container and network.
 ```console
-Stopping docker_restic_1 ... done
-Removing docker_restic_1 ... done
-Removing network docker_restic
+Stopping restic-unattended_restic_1 ... done
+Removing restic-unattended_restic_1 ... done
+Removing network restic
 Done.
 ```
