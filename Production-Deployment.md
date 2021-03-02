@@ -72,44 +72,23 @@ Pending your choice to use environment variables or Docker secrets, you can depl
 *Unchanged, however, use `dbm prod up -d` to run the production container in the background. Be aware that the production version of restic-unattended has no built-in shell support.*
 
 ### Option 4b - Using Docker Secrets
-Docker Swarm is needed to support external Docker secrets. As such, the services will be deployed as part of a Docker Stack in production. Deploy the stack using `docker-compose` as input. This ensures the environment variables are parsed correctly. The helper script `dbm` generates the configuration using the applicable `.yml` files and deploys the services to the stack `restic-unattended`. The provided `docker-compose.yml` does not invoke the schedule command yet, nor does it support a shell terminal. For testing purposes, deploy a development container `dev` first.
+Docker Swarm is needed to support external Docker secrets. As such, the services will be deployed as a Docker stack in production. The helper script `dbm` generates the configuration using the applicable `.yml` files and deploys the services to the `restic` stack. 
 
 ```console
+local:~/restic-unattended$ dbm prod build
 local:~/restic-unattended$ dbm prod deploy
 ```
 
-Run the following command to inspect the status of the Docker Stack.
+Check the status of the Docker service with the following command. The built-in health check kicks in after 5 minutes by default, by which the status should have changed from `starting` to `healthy`.
 
 ```console
-local:~/restic-unattended$ docker stack services restic-unattended
+local:~/restic-unattended$ docker ps
 ```
 
-You should see the value `1/1` for `REPLICAS` for the restic service if the stack was initialized correctly. It might take a while before the services are up and running, so simply repeat the command after a few minutes if needed.
+Run the following command to inspect the status of the Docker stack itself.
 
 ```console
-ID  NAME                      MODE        REPLICAS  IMAGE                                      PORTS
-*** restic-unattended_restic  replicated  1/1       markdumay/restic-unprivileged:0.5.0-debug   
+local:~/restic-unattended$ docker stack services restic
 ```
 
-Docker Swarm assigns a unique name to its deployed services. Retrieve the ID of the service by running `docker ps`.
-```console
-CONTAINER ID  IMAGE                                      COMMAND                 NAMES
-ID            markdumay/restic-unprivileged:0.5.0-debug  "/bin/sh -c 'trap : …"  restic-unattended_restic.1.***
-```
-
-With the obtained ID, run the following command to validate the environment variables within the service are properly set.
-```console
-local:~/restic-unattended$ docker exec -it ID restic-unattended list
-```
-
-If the service is running as expected, remove the debug service as such.
-```console
-local:~/restic-unattended$ docker stack rm restic-unattended
-```
-
-Add a `schedule` command to the production image 'docker-compose.prod.yml` to ensure restic-unattended is running as daemon. See the <a href="#usage">next paragraph</a> for examples. Once done, deploy the production version of the image with the following command.
-```console
-local:~/restic-unattended$ dbm prod deploy
-```
-
-You can view the service logs with `docker service logs restic-unattended_restic` once the service is up and running. Debugging swarm services can be quite tedious. If for some reason your service does not initiate properly, you can get its task ID with `docker service ps restic-unattended_restic`. Running `docker inspect <task-id>` might give you some clues to what is happening. Use `docker stack rm restic-unattended` to remove the Docker stack entirely.
+You should see the value `1/1` for `REPLICAS` for the restic service if the stack was initialized correctly. You can view the service logs with `docker service logs restic_restic` once the service is up and running. Debugging Swarm services can be quite tedious. If for some reason your service does not initiate properly, you can get its task ID with `docker service ps restic_restic`. Running `docker inspect <task-id>` might give you clues to what is happening. Use `docker stack rm restic` to remove the Docker stack entirely.
