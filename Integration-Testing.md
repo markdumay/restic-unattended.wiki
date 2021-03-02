@@ -30,7 +30,7 @@ Now let's create some test data to test the backup functionality. Create a file 
 
 ```console
 container:~$ mkdir -p ~/backup
-container:~$ printf "This is a sample file to test restic backup and restore" > ~/backup/backup/test.txt
+container:~$ printf "This is a sample file to test restic backup and restore" > ~/backup/test.txt
 ```
 
 Now test the configuration by creating the first backup. Use the following command to create a backup on the spot and to init the remote repository if needed.
