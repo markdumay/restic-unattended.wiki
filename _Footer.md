@@ -1,1 +1,1 @@
-Copyright © 2021 Mark Dumay. All rights reserved.
+restic-unattended is licensed under the [MIT license](https://github.com/markdumay/restic-unattended/blob/main/LICENSE) (code) and the [CC BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/) (docs).
