@@ -1,4 +1,4 @@
-Restic-unattended supports the following commands. Several [Global Flags](#Global-Flags) are supported too. The documentation can also be inspected by using either `restic-unattended -h` or `restic-unattended <command> -h` form the command line.
+Restic-unattended supports the following commands. Several [Global Flags](#Global-Flags) are supported too. The documentation can also be inspected by using either `restic-unattended -h` or `restic-unattended <command> -h` from the command line.
 
 * [Backup](#Backup)
 * [Check](#Check)
